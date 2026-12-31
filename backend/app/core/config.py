@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     app_name: str = "CampusASK API"
     environment: str = "development"
     api_v1_prefix: str = "/api/v1"
+    database_url: str | None = None
 
     model_config = SettingsConfigDict(
         env_prefix="CAMPUSASK_",

@@ -56,7 +56,7 @@ Settings use the `CAMPUSASK_` environment-variable prefix. Copy `.env.example` t
 Current configuration:
 - `CAMPUSASK_APP_NAME`
 - `CAMPUSASK_ENVIRONMENT`
-- `CAMPUSASK_API_V1_PREFIX`
+- `CAMPUSASK_API_V1_PREFIX`\n- `CAMPUSASK_CORS_ORIGINS` (comma-separated allowed frontend origins; defaults to local Vite origins)
 
 The `/health` endpoint checks that the API process responds; it does not claim that PostgreSQL or Qdrant is healthy. Database connectivity is checked separately through `/api/v1/health/database`.
 

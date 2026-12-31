@@ -1,7 +1,4 @@
 # CampusASK
-An AI-powered academic information assistant designed for a Campus, using Retrieval-Augmented Generation (RAG) to provide answers from university documents with source references.
-
-# CampusASK 🎓
 
 ### AI-Powered Campus Information Assistant Using Retrieval-Augmented Generation (RAG)
 
@@ -11,7 +8,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-## 🎯 Project Objectives
+##  Project Objectives
 
 - Develop a centralized platform for accessing campus-related information.
 - Allow users to ask questions using natural language.
@@ -24,7 +21,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-## ✨ Planned Features
+##  Planned Features
 
 - **Document Management:** Upload and manage campus-related documents.
 - **Document Processing:** Extract text from PDF and Word documents.
@@ -37,7 +34,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-## 🛠️ Proposed Technology Stack
+##  Proposed Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -58,7 +55,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-## 🔄 How CampusASK Works
+##  How CampusASK Works
 
 The application follows a Retrieval-Augmented Generation workflow.
 
@@ -74,7 +71,7 @@ The application follows a Retrieval-Augmented Generation workflow.
 
 ---
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 The application is planned with a frontend, backend and RAG processing pipeline.
 
@@ -88,7 +85,7 @@ The application is planned with a frontend, backend and RAG processing pipeline.
 
 ---
 
-## 📁 Planned Project Structure
+##  Planned Project Structure
 
 ```text
 CampusASK/
@@ -120,7 +117,7 @@ CampusASK/
 
 ---
 
-## 🚧 Development Roadmap
+##  Development Roadmap
 
 - [ ] Project initialization and repository setup
 - [ ] Frontend development using React
@@ -140,7 +137,7 @@ CampusASK/
 
 ---
 
-## 🎯 Expected Outcome
+##  Expected Outcome
 
 The expected outcome is a functional AI-powered campus information assistant that helps users find relevant information from campus-related documents through natural-language questions.
 
@@ -148,7 +145,7 @@ CampusASK aims to make information retrieval easier, reduce manual document sear
 
 ---
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 - Support for additional document formats.
 - Multilingual question answering.
@@ -159,7 +156,7 @@ CampusASK aims to make information retrieval easier, reduce manual document sear
 
 ---
 
-## 📌 Project Status
+##  Project Status
 
 **Currently Under Development.**
 
@@ -167,9 +164,9 @@ This repository contains the source code, documentation and implementation progr
 
 ---
 
-## 👨‍💻 Author
+##  Author
 
-**Shubhankar Kumar Aarya**
+**Shubhankar Kumar**
 
 - GitHub: https://github.com/shubhankaraarya
 - LinkedIn: https://linkedin.com/shubhankarkumaraarya

@@ -24,3 +24,23 @@ def test_unknown_route_uses_consistent_error_format():
 
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "http_error"
+
+
+def test_frontend_origin_is_allowed_by_cors():
+    response = client.get(
+        "/health",
+        headers={"Origin": "http://127.0.0.1:5173"},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://127.0.0.1:5173"
+
+
+def test_unlisted_origin_is_not_allowed_by_cors():
+    response = client.get(
+        "/health",
+        headers={"Origin": "https://example.invalid"},
+    )
+
+    assert response.status_code == 200
+    assert "access-control-allow-origin" not in response.headers

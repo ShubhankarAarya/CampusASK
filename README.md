@@ -173,5 +173,3 @@ This repository contains the source code, documentation and implementation progr
 - Portfolio: https://shubhankaraarya.github.io/pf/
 
 ---
-
-*CampusASK – Ask. Find. Learn.*

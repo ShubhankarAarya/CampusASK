@@ -8,7 +8,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-##  Project Objectives
+## Project Objectives
 
 - Develop a centralized platform for accessing campus-related information.
 - Allow users to ask questions using natural language.
@@ -21,7 +21,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-##  Planned Features
+## Planned Features
 
 - **Document Management:** Upload and manage campus-related documents.
 - **Document Processing:** Extract text from PDF and Word documents.
@@ -34,7 +34,7 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 
 ---
 
-##  Proposed Technology Stack
+## Proposed Technology Stack
 
 | Component | Technology |
 |---|---|
@@ -47,15 +47,15 @@ Instead of manually searching through multiple PDFs, notices and circulars, user
 | Text Chunking | Python |
 | Embedding Model | Sentence Transformers |
 | Vector Database | Qdrant |
-| RAG Framework | LlamaIndex |
-| Large Language Model | GPT API / Llama |
-| RAG Evaluation | RAGAS |
+| RAG Framework | To be evaluated |
+| Large Language Model | Provider to be evaluated |
+| RAG Evaluation | To be evaluated |
 
-*The technology choices are proposed and may be refined during development.*
+*Technology choices will be confirmed through implementation and testing. The project will favour reliable, maintainable options with reasonable deployment cost.*
 
 ---
 
-##  How CampusASK Works
+## How CampusASK Works
 
 The application follows a Retrieval-Augmented Generation workflow.
 
@@ -71,105 +71,96 @@ The application follows a Retrieval-Augmented Generation workflow.
 
 ---
 
-##  Project Architecture
+## Architecture
 
-The application is planned with a frontend, backend and RAG processing pipeline.
+CampusASK will use a **modular monolithic architecture**: one backend application with separate modules for different responsibilities. This keeps development and deployment manageable while allowing the codebase to grow in an organised way.
 
 - **Frontend:** User interaction and document management interface.
-- **Backend:** Request handling, authentication and application logic.
-- **Document Processing:** Extraction, OCR and text chunking.
-- **Embedding Model:** Converts text into vector representations.
-- **Vector Database:** Stores and retrieves relevant document embeddings.
-- **RAG Pipeline:** Connects information retrieval with answer generation.
-- **LLM:** Generates understandable responses using retrieved context.
+- **Backend:** Request handling, authentication, permissions, and application logic.
+- **Document Processing:** Extraction, OCR, and text preparation.
+- **Embedding and Retrieval:** Converts text into vectors and retrieves relevant content.
+- **Vector Database:** Stores and searches document embeddings and metadata.
+- **RAG Pipeline:** Connects retrieval with answer generation.
+- **LLM Integration:** Generates answers using retrieved context.
+
+The backend is designed to remain modular. Components will only be separated into independent services later if testing shows a clear need.
 
 ---
 
-##  Planned Project Structure
+## Repository Structure
 
 ```text
 CampusASK/
-│
-├── frontend/
-│   └── React application
-│
+├── frontend/                 # React user interface
 ├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── models/
-│   │   ├── services/
-│   │   └── main.py
-│   │
-│   └── requirements.txt
-│
-├── docs/
-│   ├── architecture.md
-│   └── project-scope.md
-│
-├── tests/
-│
-├── sample-data/
-│
-├── README.md
-└── .gitignore
+│   └── app/
+│       ├── api/              # API routes
+│       ├── core/             # Settings and shared application utilities
+│       ├── database/         # Database connection and persistence
+│       ├── auth/             # Authentication
+│       ├── documents/        # Document management
+│       ├── processing/       # Document extraction and background processing
+│       ├── permissions/      # Role and document access control
+│       └── rag/              # Retrieval-Augmented Generation
+├── docs/                     # Architecture and project documentation
+├── tests/                    # Automated tests
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
----
-
-##  Development Roadmap
-
-- [ ] Project initialization and repository setup
-- [ ] Frontend development using React
-- [ ] Backend development using FastAPI
-- [ ] User authentication and access control
-- [ ] Document upload and management
-- [ ] PDF and Word document text extraction
-- [ ] OCR integration for scanned documents
-- [ ] Text chunking and embedding generation
-- [ ] Qdrant vector database integration
-- [ ] RAG pipeline implementation
-- [ ] LLM integration
-- [ ] Source and page reference generation
-- [ ] Website information extraction
-- [ ] RAG system evaluation
-- [ ] Testing and deployment
+Each backend module belongs to the same FastAPI application; these folders are not separate microservices.
 
 ---
 
-##  Expected Outcome
+## Local Development Setup
+
+The repository structure is being prepared first. The backend and frontend setup instructions will be added with their respective implementation tasks.
+
+Planned local prerequisites:
+- Python (backend)
+- Node.js and npm (frontend)
+- PostgreSQL (application database)
+
+Do not commit passwords, API keys, tokens, or local environment files. Use environment variables and local `.env` files that are excluded by `.gitignore`.
+
+---
+
+## Development Roadmap
+
+- [ ] Project foundation and repository setup
+- [ ] Authentication and access control
+- [ ] Document upload and processing
+- [ ] Embedding generation and Qdrant integration
+- [ ] Hybrid retrieval and RAG pipeline
+- [ ] LLM integration and source references
+- [ ] Approved website information extraction
+- [ ] Evaluation, testing, and cloud deployment
+
+See the [GitHub Issues](https://github.com/ShubhankarAarya/CampusASK/issues) for implementation tasks and progress.
+
+---
+
+## Expected Outcome
 
 The expected outcome is a functional AI-powered campus information assistant that helps users find relevant information from campus-related documents through natural-language questions.
 
-CampusASK aims to make information retrieval easier, reduce manual document searching and provide contextual answers with traceable sources.
+CampusASK aims to make information retrieval easier, reduce manual document searching, and provide contextual answers with traceable sources.
 
 ---
 
-##  Future Enhancements
-
-- Support for additional document formats.
-- Multilingual question answering.
-- Improved website monitoring and automatic document updates.
-- Advanced access control and document permissions.
-- Improved retrieval and answer evaluation.
-- Deployment for different campus environments.
-
----
-
-##  Project Status
+## Project Status
 
 **Currently Under Development.**
 
-This repository contains the source code, documentation and implementation progress of CampusASK.
+This repository contains the source code, documentation, and implementation progress of CampusASK.
 
 ---
 
-##  Author
+## Author
 
 **Shubhankar Kumar**
 
 - GitHub: https://github.com/shubhankaraarya
 - LinkedIn: https://linkedin.com/shubhankarkumaraarya
 - Portfolio: https://shubhankaraarya.github.io/pf/
-
----

@@ -6,6 +6,7 @@ The backend is a modular FastAPI application. It is one application with separat
 
 - Python 3.11 or newer
 - pip
+- PostgreSQL 15 or newer (needed for database features)
 
 ## Local setup (Windows PowerShell)
 
@@ -57,4 +58,18 @@ Current configuration:
 - `CAMPUSASK_ENVIRONMENT`
 - `CAMPUSASK_API_V1_PREFIX`
 
-The health endpoint checks that the API process responds; it does not claim that PostgreSQL, Qdrant, or other future dependencies are healthy.
+The `/health` endpoint checks that the API process responds; it does not claim that PostgreSQL or Qdrant is healthy. Database connectivity is checked separately through `/api/v1/health/database`.
+
+## PostgreSQL setup
+
+Create a local PostgreSQL database and a dedicated user using your PostgreSQL administration tool. Put the connection URL in your local `.env` file as `CAMPUSASK_DATABASE_URL`. Example format (replace the username and password with your own values):
+
+`CAMPUSASK_DATABASE_URL=postgresql+asyncpg://campusask_user:YOUR_PASSWORD@localhost:5432/campusask`
+
+Never commit the real connection URL. The application uses SQLAlchemy's async engine and Alembic for schema migrations.
+
+Apply migrations from the `backend` directory after installing dependencies and configuring the database:
+
+```powershell
+alembic upgrade head
+```
